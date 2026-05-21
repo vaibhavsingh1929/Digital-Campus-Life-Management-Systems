@@ -1,0 +1,233 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+            background-color: #e4ffea;
+        }
+
+        .sidebar {
+            width: 45vmin;
+            height: 100vh;
+            margin-left: 0;
+            background: linear-gradient(#c3f4ce, #a2c8a8);
+        }
+
+        .logo img {
+            margin: 3vmin 12vmin 5vmin 12vmin;
+            height: 15vmin;
+        }
+
+        .navbar a {
+            display: flex;
+            text-decoration: none;
+            padding-bottom: 5vmin;
+            margin-left: 13vmin;
+            color: #000000;
+        }
+
+        .navbar a:hover {
+            text-decoration: 1.5px underline black;
+        }
+
+        #navbar-icon {
+            height: 2.5vmin;
+            padding-right: 1vmin;
+        }
+
+        .navbar button {
+            margin-left: 15vmin;
+            padding: 2vmin;
+            border-radius: 3vmin;
+            border: none;
+            margin-top: 18vmin;
+            cursor: pointer;
+        }
+
+        .middle {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .welcome {
+            height: 10vmin;
+            width: 50vmin;
+            margin: 5vmin 0 0 30%;
+            padding: 3vmin 5vmin 12vmin 10vmin;
+        }
+
+        .welcome h1 {
+            font-size: 7vmin;
+        }
+
+        .container {
+            height: 150vmin;
+            width: 120vmin;
+            margin: 2% 20% 10% 25%;
+        }
+
+        #title {
+            text-align: center;
+            margin-top: 10vmin;
+            font-size: 7vmin;
+            padding-bottom: 7vmin;
+            padding-left: 2%;
+        }
+
+        #add {
+            height: 5vmin;
+            width: 25vmin;
+            margin-left: 2%;
+            border-radius: 2vmin;
+            border: 1px solid black;
+            margin-bottom: 3%;
+            cursor: pointer;
+        }
+
+        .assignment-table {
+            display: flex;
+            flex-direction: row;
+            margin-left: 2%;
+            width: 100vmin;
+            background-color: #cecccc;
+            padding-bottom: 2.5vmin;
+            border-radius: 2vmin;
+            height: auto;
+        }
+
+        .assignment-table td {
+            padding: 2vmin 5vmin 2vmin 5.5vmin;
+        }
+
+        .assignment-table th {
+            font-size: 2.4vmin;
+            padding: 2vmin 5vmin 2vmin 5.5vmin;
+        }
+
+        #absent {
+            color: red;
+        }
+
+        #present {
+            color: green;
+        }
+
+        .form {
+            height: 5vmin;
+            margin-left: 3vmin;
+            margin-bottom: 5vmin;
+            display: none;
+            justify-content: space-between;
+        }
+
+        .form.show {
+            display: flex;
+        }
+
+        #subject,
+        #attendance,
+        #pre {
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        #date {
+            width: 20vmin;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        #submit {
+            background-color: rgba(0, 255, 0, 0.8);
+            color: #000000;
+            width: 13vmin;
+            border-radius: 5px;
+            text-align: center;
+        }
+
+        #absent {
+            color: red;
+        }
+
+        #present {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <img src="{% static 'Image/student.png' %}" alt="logo">
+        </div>
+
+        <div class="navbar">
+            <a href="{% url 'dashboard' %}">
+                <img id="navbar-icon" src="{% static 'Image/dashboard.png' %}">
+                Dashboard </a>
+            <a href="{%url 'attendance' %}">
+                <img id="navbar-icon" src="{%static 'Image/attendance.png'%}">
+                Attendance</a>
+            <a href="{%url 'assignment' %}">
+                <img id="navbar-icon" src="{% static 'Image/assignment.png' %}">
+                Assignment</a>
+            <a href="{%url 'timetable'%}">
+                <img id="navbar-icon" src="{%static 'Image/timetable.png'%}">
+                Time Table</a>
+            <a href="{%url 'habits'%}">
+                <img id="navbar-icon" src="{%static 'Image/habits.png'%}">
+                Habit</a>
+            <a href="{%url 'study_planner'%}">
+                <img id="navbar-icon" src="{%static 'Image/planner.png'%}">Study Planner</a>
+
+            <button id="log-out">Log Out</button>
+        </div>
+    </div>
+
+    <div class="middle">
+        <div class="container">
+            <h2 id="title">Attendance</h2>
+
+            <button id="add"> Add Attendance </button>
+            <div class="form">
+                <input id="subject" type="text" placeholder="Enter Subject">
+                <input id="attendance" type="text" placeholder="Enter Attendance">
+                <input id="date" type="date">
+                <input id="pre" type="text" placeholder="Enter Present / Absent">
+                <button id="submit">Submit</button>
+            </div>
+
+            <div class="assignment-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Attendance</th>
+                            <th>Due Date</th>
+                            <th>Present / Absent</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="{% static 'JavaScript/attendance.js' %}"></script>
+</body>
+
+</html>
